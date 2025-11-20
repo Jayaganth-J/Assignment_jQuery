@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery DOM Manipulation</title>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            font-size: 20px;
+        }
+        ul{
+            list-style: none;
+            padding-left: 0;
+        }
+        li{
+            padding: 6px;
+        }
+        #count{
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Fruits List</h2>
+
+<ul id="fruitList">
+    <li>Apple</li>
+    <li>Banana</li>
+    <li>Cherry</li>
+</ul>
+
+<p id="count"></p>
+
+<script>
+    $(document).ready(function(){
+
+        $("li").css("color", "blue");
+
+        $("#fruitList").append("<li>Mango</li>");
+
+        $("#fruitList li:first").css("background", "lightgreen");
+        $("#fruitList li:last").css("background", "lightyellow");
+
+        let total = $("#fruitList li").length;
+        $("#count").text("Total items: " + total);
+
+    });
+</script>
+
+</body>
+</html>
